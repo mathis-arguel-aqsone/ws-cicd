@@ -1,6 +1,8 @@
 # This is a basic workflow to help you get started with Actions
 
 name: CI
+permissions: 
+  pull-requests: write
 
 # Controls when the workflow will run
 on:
@@ -29,8 +31,18 @@ jobs:
       - name: Run a one-line script
         run: echo Hello, world!
 
+      - name: Comment Pull Request
+        uses :  thollander/actions-comment-pull-request@v3.0.1
+        with : 
+           message: Bonjour ${{vars.PRENOM}} ${{secrets.NOM}}
+           github-token: ${{secrets.GITHUB_TOKEN}}
+          
+  
+
       # Runs a set of commands using the runners shell
       - name: Run a multi-line script
         run: |
           echo Add other actions to build,
           echo test, and deploy your project.
+
+
